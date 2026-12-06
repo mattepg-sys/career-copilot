@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# Office lock files
+~$*
+
+# Personal data: never commit a real user's workspace
+career-workspace/
+*-workspace/
+
+# Build output (attached to GitHub releases instead)
+dist/

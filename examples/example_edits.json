@@ -1,0 +1,7 @@
+[
+ {"op": "replace", "id": "p2", "text": "Operations Analyst candidate: supplier data and event logistics."},
+ {"op": "replace", "id": "p5", "text": "Cleaned and maintained data for 120+ suppliers in shared spreadsheets."},
+ {"op": "insert_after", "id": "p5", "text": "Coordinated logistics for a 40-person team offsite.", "as": "n1"},
+ {"op": "delete", "id": "p6"},
+ {"op": "replace_runs", "id": "p7", "runs": ["University Debate Society", " — Treasurer, Sep 2023 – Jun 2025"]}
+]
