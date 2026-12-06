@@ -1,9 +1,11 @@
-# 02 — Career map: which paths fit, and what to emphasise for each
+# Extra — Career map: which paths fit, and what to emphasise for each
+
+> Optional. Use only when the user asks which careers or roles fit them. Read `references/00-principles.md` first.
 
 Goal: 3–5 concrete career paths, each with a target line, the proof to lead with, the gaps, and the kind of opportunities to look for.
 
 ## How to build it
-1. Re-read `profile.md` and `story-bank.md`.
+1. Re-read `profile.md` (experience cards and skill index).
 2. Generate candidate paths from three angles: what the user wants (block D), what their evidence proves best, and what is realistic given constraints (location, timing, languages, studies).
 3. If you can browse, check what these roles actually require today (2–3 real postings per path) and what they're called in the user's target market. Cite sources. If you can't browse, say so in one line and suggest the user check 2–3 postings per path before committing.
 4. Keep paths specific: "Business Development at early-stage B2B SaaS in Spain" beats "Business".

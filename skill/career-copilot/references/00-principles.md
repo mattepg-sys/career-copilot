@@ -11,7 +11,7 @@
 - Why this matters (tell the user if they push back): strong selection processes probe every line in interviews, run reference checks and explicitly reject candidates who inflate their part. One exposed exaggeration costs more than any gain.
 
 ## 2. The tone dial (the user chooses; all levels are truthful)
-Ask the user once during onboarding which default they prefer, and let them change it per application. The level changes the **framing**, never the **facts**: every level uses exactly the same facts from the profile.
+Default is 2. Don't ask for it; the user can name another level at any time, for one answer or for good (save a lasting choice in `profile.md`). The level changes the **framing**, never the **facts**: every level uses exactly the same facts from the profile.
 
 Facts in the profile (example): *organised weekly volunteering sessions for 14 months; 30–40 student volunteers each week; unpaid, no course credit.*
 

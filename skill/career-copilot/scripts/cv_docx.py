@@ -5,6 +5,8 @@ Commands
   dump  CV.docx [--json]                     list every paragraph with an ID (body, tables,
                                              text boxes, then headers and footers)
   apply CV.docx edits.json OUT.docx          apply edits, write a new file (original untouched)
+  compare ORIGINAL.docx NEW.docx [--pages]  check that NEW keeps ORIGINAL's format (only text changed);
+                                             --pages also compares page counts (needs LibreOffice)
   pdf   FILE.docx                            convert to PDF with LibreOffice, if installed
 
 edits.json is a list of operations. IDs always refer to the dump of the ORIGINAL file:
@@ -281,13 +283,18 @@ def cmd_apply(src, edits_path, out):
         edits = json.load(f)
     if not isinstance(edits, list):
         sys.exit("edits.json must contain a list of operations: [ {...}, {...} ]")
-    errors = []
+    errors, warnings = [], []
     for n, e in enumerate(edits, 1):
         try:
             op = e["op"]
             p = refs[e["id"]]
             if op == "replace":
+                mixed = {_sig(r._r.find(W_RPR)) for r in all_runs(p)
+                         if r.text.strip() and not _has_object(r._r)}
                 set_text(p, e["text"], e.get("force", False))
+                if len(mixed) > 1:
+                    warnings.append(f"edit {n} ({e['id']}): this line mixed formats (e.g. bold + normal); "
+                                    f"'replace' gave it all the first part's format. Use replace_runs to keep the mix.")
             elif op == "replace_runs":
                 runs = all_runs(p)
                 if len(e["runs"]) != len(runs):
@@ -334,6 +341,8 @@ def cmd_apply(src, edits_path, out):
     print(f"Saved {out} ({len(edits) - len(errors)}/{len(edits)} edits applied)")
     for err in errors:
         print("  ! " + err)
+    for w in warnings:
+        print("  ~ " + w)
     sys.exit(1 if errors else 0)
 
 
@@ -363,13 +372,26 @@ def _count_pages(pdf):
         return None
 
 
+def _soffice_convert(exe, path, outdir):
+    """Convert to PDF with a private LibreOffice profile (back-to-back runs otherwise collide). Retries once."""
+    import tempfile
+    for _ in range(2):
+        with tempfile.TemporaryDirectory() as prof:
+            uri = "file:///" + prof.replace(os.sep, "/").lstrip("/")
+            r = subprocess.run([exe, f"-env:UserInstallation={uri}", "--headless", "--convert-to", "pdf",
+                                "--outdir", outdir, path], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if r.returncode == 0 and os.path.exists(os.path.join(outdir, os.path.splitext(os.path.basename(path))[0] + ".pdf")):
+            return True
+    return False
+
+
 def cmd_pdf(path):
     exe = _find_soffice()
     if not exe:
         sys.exit("LibreOffice not found. Open the .docx in Word or Google Docs and export it as PDF.")
     outdir = os.path.dirname(os.path.abspath(path))
-    subprocess.run([exe, "--headless", "--convert-to", "pdf", "--outdir", outdir, path],
-                   check=True, stdout=subprocess.DEVNULL)
+    if not _soffice_convert(exe, path, outdir):
+        sys.exit("LibreOffice could not convert the file. Open the .docx in Word or Google Docs and export it as PDF.")
     pdf = os.path.splitext(os.path.abspath(path))[0] + ".pdf"
     print(f"Saved {pdf}")
     pages = _count_pages(pdf)
@@ -377,15 +399,125 @@ def cmd_pdf(path):
         print(f"Pages: {pages}" + ("" if pages == 1 else "  (a CV should usually fit on 1 page)"))
 
 
+# ---------------------------------------------------------------- compare
+_RSID = re.compile(r'\s(w:rsid\w*|w14:paraId|w14:textId)="[^"]*"')
+
+
+def _sig(el):
+    """Formatting signature of a pPr/rPr element, without revision ids."""
+    if el is None:
+        return ""
+    from lxml import etree
+    return _RSID.sub("", etree.tostring(el, encoding="unicode"))
+
+
+def _parts(doc):
+    yield "body", doc.element.body
+    for kind, hf in _header_footer_parts(doc):
+        yield kind, hf._element
+
+
+def _profile(path):
+    import zipfile
+    doc = docx.Document(path)
+    z = zipfile.ZipFile(path)
+    names = set(z.namelist())
+    raw = lambda n: _RSID.sub("", z.read(n).decode("utf8", "replace")) if n in names else None
+    prof = {
+        "styles": raw("word/styles.xml"),
+        "numbering": raw("word/numbering.xml"),
+        "theme": raw("word/theme/theme1.xml"),
+        "sections": [_sig(s._sectPr) for s in doc.sections],
+        "ppr": set(), "rpr": set(), "tblpr": [], "counts": {},
+        "headers": sorted(k for k, _ in _header_footer_parts(doc)),
+    }
+    counts = {"tables": 0, "text boxes": 0, "pictures": 0, "hyperlinks": 0, "fields": 0}
+    for _, root in _parts(doc):
+        for p in root.iter(W_P):
+            ppr = p.find(qn("w:pPr"))
+            if ppr is not None:
+                ppr = copy.deepcopy(ppr)
+                for x in ppr.findall(qn("w:rPr")):   # paragraph-mark formatting: ignore
+                    ppr.remove(x)
+            prof["ppr"].add(_sig(ppr))
+        for r in root.iter(W_R):
+            if any(c.tag in TEXT_TAGS for c in r):
+                prof["rpr"].add(_sig(r.find(W_RPR)))
+        for t in root.iter(W_TBL):
+            counts["tables"] += 1
+            prof["tblpr"].append(_sig(t.find(qn("w:tblPr"))) + _sig(t.find(qn("w:tblGrid"))))
+        counts["text boxes"] += len([t for t in root.iter(W_TXBX) if not any(
+            a.tag == MC + "Fallback" for a in t.iterancestors())])
+        counts["pictures"] += len(root.findall(".//" + qn("w:drawing"))) - len(
+            [d for d in root.iter(qn("w:drawing")) if next(d.iter(W_TXBX), None) is not None])
+        counts["hyperlinks"] += len(root.findall(".//" + qn("w:hyperlink")))
+        counts["fields"] += len(root.findall(".//" + qn("w:fldSimple"))) + len(root.findall(".//" + qn("w:fldChar"))) // 3
+    prof["counts"] = counts
+    return prof
+
+
+def cmd_compare(orig, new, pages=False):
+    a, b = _profile(orig), _profile(new)
+    problems = []
+    for key, label in (("styles", "style definitions"), ("numbering", "bullet/numbering definitions"),
+                       ("theme", "theme (fonts and colours)")):
+        if a[key] != b[key]:
+            problems.append(f"{label} changed")
+    if a["sections"] != b["sections"]:
+        problems.append("page setup changed (size, margins, columns or section breaks)")
+    if a["headers"] != b["headers"]:
+        problems.append(f"headers/footers changed: {a['headers']} -> {b['headers']}")
+    if a["tblpr"] != b["tblpr"]:
+        problems.append("table layout changed (number of tables, widths or borders)")
+    new_ppr = b["ppr"] - a["ppr"]
+    new_rpr = b["rpr"] - a["rpr"]
+    if new_ppr:
+        problems.append(f"{len(new_ppr)} paragraph format(s) not in the original (alignment, spacing, indent, bullet)")
+    if new_rpr:
+        problems.append(f"{len(new_rpr)} text format(s) not in the original (font, size, colour, bold/italic)")
+    for k in a["counts"]:
+        if a["counts"][k] != b["counts"][k]:
+            problems.append(f"{k}: {a['counts'][k]} -> {b['counts'][k]}")
+    if problems:
+        print("FORMAT CHANGED:")
+        for p in problems:
+            print("  - " + p)
+    else:
+        print("Format identical: only text changed (styles, fonts, layout, tables, links and pictures as in the original).")
+    if pages:
+        pa, pb = _pdf_pages(orig), _pdf_pages(new)
+        if pa and pb:
+            print(f"Pages: original {pa}, new {pb}" + ("" if pa == pb else "  -> PAGE COUNT CHANGED"))
+            if pa != pb:
+                problems.append("page count")
+        else:
+            print("Pages: not checked (LibreOffice not available or conversion failed): check the page count in Word")
+    sys.exit(1 if problems else 0)
+
+
+def _pdf_pages(path):
+    import tempfile
+    exe = _find_soffice()
+    if not exe:
+        return None
+    with tempfile.TemporaryDirectory() as tmp:
+        if not _soffice_convert(exe, path, tmp):
+            return None
+        pdf = os.path.join(tmp, os.path.splitext(os.path.basename(path))[0] + ".pdf")
+        return _count_pages(pdf)
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if not a or a[0] not in ("dump", "apply", "pdf"):
+    if not a or a[0] not in ("dump", "apply", "pdf", "compare"):
         print(__doc__)
         sys.exit(1)
     if a[0] == "dump" and len(a) >= 2:
         cmd_dump(a[1], "--json" in a)
     elif a[0] == "apply" and len(a) == 4:
         cmd_apply(a[1], a[2], a[3])
+    elif a[0] == "compare" and len(a) >= 3:
+        cmd_compare(a[1], a[2], "--pages" in a)
     elif a[0] == "pdf" and len(a) == 2:
         cmd_pdf(a[1])
     else:

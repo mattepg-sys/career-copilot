@@ -8,6 +8,7 @@ Thanks for helping. Career Copilot is used by students and career changers, many
 - **Tone dial 1 Plain / 2 Confident / 3 Sales, and no level 4.** Levels change framing, never facts.
 - **Them first, then you, then the spark.**
 - **Answer the question actually asked.**
+- **The user's CV design is locked:** only text changes, unless the user asks otherwise.
 - **Exact counts** against every limit.
 - **Privacy:** no ID numbers, addresses, health or bank data, confidential employer information.
 
@@ -33,6 +34,8 @@ Improvements that make these rules *work better* (clearer wording, better exampl
    cd examples
    python ../skill/career-copilot/scripts/cv_docx.py dump example_cv_alex_rivera.docx
    python ../skill/career-copilot/scripts/cv_docx.py apply example_cv_alex_rivera.docx example_edits.json /tmp/out.docx
+   python ../skill/career-copilot/scripts/cv_docx.py compare example_cv_alex_rivera.docx /tmp/out.docx
+   python ../skill/career-copilot/scripts/keywords.py /tmp/out.docx --kw "data quality; Excel; SQL"
    python ../skill/career-copilot/scripts/count.py "hello world"
    ```
    Keep the command-line interface backwards compatible.

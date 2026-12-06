@@ -1,7 +1,8 @@
 [
- {"op": "replace", "id": "p2", "text": "Operations Analyst candidate: supplier data and event logistics."},
- {"op": "replace", "id": "p5", "text": "Cleaned and maintained data for 120+ suppliers in shared spreadsheets."},
- {"op": "insert_after", "id": "p5", "text": "Coordinated logistics for a 40-person team offsite.", "as": "n1"},
+ {"op": "replace", "id": "p2", "text": "Operations Analyst candidate: supplier data quality and logistics coordination."},
+ {"op": "replace", "id": "p5", "text": "Improved data quality for about 120 suppliers by cleaning and maintaining the shared supplier spreadsheets."},
+ {"op": "insert_after", "id": "p5", "text": "Process improvement: wrote the supplier checklist the team adopted to stop orders to inactive suppliers.", "as": "n1"},
+ {"op": "insert_after", "id": "n1", "text": "Coordinated logistics for a 40-person team offsite.", "as": "n2"},
  {"op": "delete", "id": "p6"},
  {"op": "replace_runs", "id": "p7", "runs": ["University Debate Society", " — Treasurer, Sep 2023 – Jun 2025"]}
 ]

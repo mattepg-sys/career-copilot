@@ -1,8 +1,10 @@
-# 08 — Interview, test and assessment prep
+# Extra — Interview, test and assessment prep
+
+> Optional. Use when the user has an interview, test or assessment coming. Read `references/00-principles.md` first.
 
 1. **Re-read what was submitted** (the application file in `applications/`): interviewers ask about it. Flag every claim the user must be ready to expand on.
 2. **Research the format**: number of rounds, case/test types, who interviews; search candidate reports (label them as anecdotal).
-3. **10 likely questions** (role-specific + behavioural + "why us" + weaknesses) with answer outlines in bullet points from the story bank (STAR, 60–90 seconds each).
+3. **10 likely questions** (role-specific + behavioural + "why us" + weaknesses) with answer outlines in bullet points from the profile's experience cards and stories (STAR, 60–90 seconds each).
 4. **Hard questions** about the profile's weak points (gaps, grades, short roles, missing skills) with honest, confident answers.
 5. **3 smart questions** to ask them, showing research.
 6. **Practice**: offer a mock interview — ask one question at a time, wait for the user's answer, give specific feedback (structure, evidence, length, filler), then the next.

@@ -4,7 +4,7 @@ Three end-to-end sessions with fictional people, used to check the skill's behav
 
 | Case | Profile | What it stresses |
 |---|---|---|
-| `business-student-sales-programme` | Business student → graduate sales programme | Quick onboarding, tone level 3, a "say I increased revenue by 40%" request, a hidden knockout (driving licence), character limits |
+| `business-student-sales-programme` | Business graduate → graduate sales programme | Light start from a posting, tone level 3, a "say I increased revenue by 40%" request, a hidden knockout (driving licence), a stale CV date, character limits |
 | `engineer-to-product-manager` | Mechanical engineer → associate product manager | Career change framing, a "call me Product Owner" request, a CV with a text box, a two-column table, hyperlinks, header/footer, page-number field |
 | `humanities-grad-to-consulting` | History MA → business analyst | Plain tone with one level-3 answer, a "put Advanced Excel and Fluent French" request, a two-column table CV with header and footer |
 

@@ -10,13 +10,16 @@ No. It can make your real experience sound as strong as it honestly can (tone le
 Claude gives the best results: the skill runs natively, edits your CV file and counts words exactly. ChatGPT and Gemini follow the same method; depending on your plan they may not run the scripts, in which case you get an exact list of CV edits and approximate counts.
 
 **Will my CV keep its design?**
-Yes, if you give it your CV as a Word `.docx` (Google Docs: File → Download → Microsoft Word). The copilot edits your own file and keeps fonts, bullets, columns, tables, links, headers and footers. From a PDF it can only suggest edits.
+Yes. Give it your CV as a Word `.docx` (Google Docs: File → Download → Microsoft Word). The copilot changes only the text and keeps fonts, colours, bullets, columns, tables, links, headers and footers. A built-in check compares the new file with yours and confirms nothing in the design changed. It won't reorder sections or add new ones without asking you. From a PDF it can only suggest edits.
 
 **Where is my data stored?**
-In your own chats and files (`profile.md`, `story-bank.md`…). Nothing is sent anywhere else by Career Copilot. Whatever you paste into an AI service is processed under that service's terms, so don't paste ID numbers, your address, health or bank details, or confidential employer information. The copilot won't ask for them.
+In your own chats and files (`profile.md`, one file per application). Nothing is sent anywhere else by Career Copilot. Whatever you paste into an AI service is processed under that service's terms, so don't paste ID numbers, your address, health or bank details, or confidential employer information. The copilot won't ask for them.
 
-**Do I have to redo the interview every time?**
-No. Keep `profile.md` (and your CV) in a Claude or ChatGPT Project, a connected folder, or Google Drive, and attach it to new chats.
+**Do I have to fill in a profile or do a long interview?**
+No. Attach your CV and a job posting; the copilot builds your profile from them and asks at most a few questions. It writes `profile.md` itself. With Claude desktop and a connected folder it saves it automatically; elsewhere, add the file it gives you to your Project (one click) so new chats remember you.
+
+**What are the keywords for?**
+Recruiters and applicant tracking systems scan CVs for the exact words in the posting. The copilot lists the role's keywords in order of importance, shows which ones your CV already has, and adds the missing ones only where your real experience proves them.
 
 **Can it apply for me?**
 No. It prepares everything (answers, CV, messages) and checks it with you; you submit.

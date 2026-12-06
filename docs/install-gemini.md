@@ -12,15 +12,15 @@
 2. Go to [gemini.google.com](https://gemini.google.com). In the sidebar click **Customize** (if you don't see it, click **More** first), then **Skills** at the top.
 3. Click **Create** → **Upload**. Select the `career-copilot` folder (the one that contains `SKILL.md`). If your browser only lets you pick a file, select the ZIP instead.
 4. Review what Gemini shows and click **Create**. Make sure the skill is active.
-5. In a new chat, type **/** (or **@**) and choose **career-copilot**, then write: *"Set up my career profile."* Attach your CV and LinkedIn PDF.
-6. Keep your `profile.md` in Google Drive and attach it at the start of every new chat.
+5. In a new chat, type **/** (or **@**) and choose **career-copilot**, attach your CV and write: *"Help me apply to this:"* with the posting.
+6. The copilot writes your `profile.md` for you. Save it to Google Drive and attach it at the start of a new chat, so it remembers you.
 
 ## Option B — Gem (work or school accounts)
 1. Open the [Career Copilot page on GitHub](https://github.com/mattepg-sys/career-copilot), click **Code** → **Download ZIP** and unzip it.
 2. In Gemini open **Gems** (in the sidebar, or **Settings → Gems**) and click **New Gem**.
 3. **Name:** Career Copilot. **Instructions:** paste everything from `portable/instructions.md`.
 4. **Knowledge → Add files:** upload `portable/career-copilot-knowledge.md` (the whole method in one file; Gems accept at most 10 knowledge files).
-5. Click **Save**, open the Gem and write: *"Set up my career profile."* Attach your CV and LinkedIn PDF.
+5. Click **Save**, open the Gem, attach your CV and write: *"Help me apply to this:"* with the posting.
 
 ## What's different in Gemini
 - Gemini may not run the Python scripts. Then CV tailoring comes as a numbered list of exact edits ("replace this line with…") to apply in Word or Google Docs, so your format stays identical.

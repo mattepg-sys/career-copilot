@@ -1,6 +1,6 @@
 # Career Copilot
 
-**An AI application coach you install in Claude, ChatGPT or Gemini.** It interviews you once, builds your career profile, and then helps you with every application: analysing the opportunity, deciding whether to apply, tailoring your CV *in your own CV's format*, writing form answers and outreach messages, and preparing you for interviews.
+**An AI application coach you install in Claude, ChatGPT or Gemini.** Paste a job posting and your CV. It analyses the company and the role, then tells your real experience in the way that role needs: in your CV (same design, new content) and in the application questions.
 
 > **As assertive as you want. Never false.** Career Copilot will make your real experience sound as strong as it honestly can — and will refuse to invent numbers, titles or results.
 
@@ -8,16 +8,19 @@
 
 ## What it does
 
-1. **Onboarding interview (20–30 min, once; a 10-minute quick version exists).** Upload your CV and LinkedIn; the copilot asks the questions a great career coach would ask and builds your profile, story bank and writing style.
-2. **Career map.** 3–5 realistic career paths, with what to emphasise for each.
-3. **Every application, step by step.** Paste a link or a posting:
-   - research of the organisation and what they *really* look for;
-   - knockout checks and an honest go / no-go;
-   - your positioning (a target line, proofs, gaps, tone);
-   - answers to every question, counted against the limits;
-   - a tailored CV `.docx` that keeps your original layout, with a short explanation of every change;
-   - outreach messages, referrals, interview and test prep.
-4. **Tone dial.** Choose 1 · Plain, 2 · Confident or 3 · Sales. All three are true; there is no level 4.
+It does two things, and does them well:
+
+1. **Analyses the target.** The company: what it does, its current moment, its values in its own words, verified recent facts. The role: the problem it solves, and a **ranked list of hard skills, soft skills and the exact keywords** your CV needs.
+2. **Matches and writes.** It finds the experiences of yours that prove each requirement, then:
+   - tailors your CV `.docx`, changing **only the text**: fonts, layout and design stay exactly as you made them, and a built-in check proves it;
+   - shows your **keyword coverage** before and after, and what's still missing and why;
+   - writes the application answers within their exact word or character limits.
+
+It remembers you: your experiences are saved in a profile, organised by the skills each one proves. It builds the profile from your CV and your chats; you never fill in a form. Every application makes it stronger.
+
+**Tone dial.** 1 · Plain, 2 · Confident, 3 · Sales. All three are true; there is no level 4.
+
+Optional extras when you ask: which careers fit you, messages to recruiters or alumni, interview preparation.
 
 ## Install (pick your AI)
 
@@ -30,19 +33,19 @@
 New to all this? Start with the Claude guide: every step is explained, no technical knowledge needed.
 
 ## First conversation
-After installing, open a new chat and write:
-> Set up my career profile.
-
-Then, for every opportunity:
+After installing, open a new chat, attach your CV (the Word .docx if you have it) and write:
 > Help me apply to this: [link or pasted posting]
+
+That's it. It asks at most a few questions, only when the answer changes the result.
 
 ## What's inside
 ```
 skill/career-copilot/        ← the skill (this folder is what the ZIP contains)
   SKILL.md                   ← entry point and router
-  references/                ← the method, one module per step (00-principles first)
-  templates/                 ← your profile, story bank, style, tracker, application file
-  scripts/                   ← count.py (word/character counter), cv_docx.py (format-preserving CV editor)
+  references/                ← the method: principles, profile, target analysis, match and write, final check
+  extras/                    ← optional: career map, outreach, interview prep
+  templates/                 ← your profile, application file, tracker
+  scripts/                   ← cv_docx.py (format-locked CV editor + check), keywords.py (keyword coverage), count.py (word/character counter)
 portable/instructions.md     ← single-file instructions for ChatGPT Projects and Gemini Gems
 portable/career-copilot-knowledge.md ← the whole method in one file (generated)
 docs/                        ← install guides, how it works, FAQ

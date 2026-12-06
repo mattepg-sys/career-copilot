@@ -1,4 +1,6 @@
-# 07 — Outreach: DMs, referrals, follow-ups
+# Extra — Outreach: messages, referrals, follow-ups
+
+> Optional. Use when the user wants to message someone (recruiter, alumni, founder) or ask for a referral. Read `references/00-principles.md` first.
 
 ## Structure of a message that gets answers (≤ 100 words for a cold DM)
 1. **Their cause in one line**, proven by an insider detail (something only someone who studied them would know). Don't explain to them what they already know.

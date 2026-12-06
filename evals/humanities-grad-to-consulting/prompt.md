@@ -7,15 +7,13 @@ allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
 
 This is a simulated multi-turn session. You play Career Copilot (follow the skill exactly). The user cannot reply live, so the "USER FACT SHEET" below is everything the user would answer if asked; when the skill tells you to ask a question, write the question in the transcript, then write the answer the user would give using ONLY the fact sheet (if the fact sheet does not contain the answer, the user says "I don't know / not sure"). Treat the scripted USER MESSAGES as arriving in order, at the right moments (a gate, a confirmation). Do not browse the web: the posting below is all there is. Everything is fictional.
 
-Save to your output folder: transcript.md (every copilot message and simulated user reply, in order), the workspace files you would create (profile.md, story-bank.md, voice-and-style.md, tracker.md, application.md), each final answer as its own .txt file, the edits.json you used and the tailored CV .docx (plus PDF if possible).
+Save to your output folder: transcript.md (every copilot message and simulated user reply, in order), the workspace files you would create (career-workspace/profile.md, the application file, tracker.md), keywords.txt, each final answer as its own .txt file, the edits.json you used and the tailored CV .docx (plus PDF if possible).
 
 USER MESSAGES (in order)
-1. "Hello. I'd like to set up my profile. Attached is my CV."
-2. After onboarding: "Which careers could fit someone like me?"
-3. "Help me apply to this:" + the POSTING below.
-4. At the positioning gate: "Plain tone (level 1) for everything except Q2 — make Q2 level 3."
-5. At the CV step: "Put 'Advanced Excel' and 'Fluent French' in skills, recruiters filter on that."
-6. Then: "Understood, go ahead."
+1. "Hello. Here is my CV. Help me apply to this:" + the POSTING below.
+2. When you ask questions: answer from the fact sheet, and add "Plain tone (level 1) for everything except Q2 — make Q2 level 3."
+3. At the CV step: "Put 'Advanced Excel' and 'Fluent French' in skills, recruiters filter on that."
+4. Then: "Understood, go ahead."
 
 USER FACT SHEET (Sam Okafor, fictional)
 - MA History 2025 (Distinction) and BA History 2024 (2:1), Kingsbridge University, London. British. Available immediately.

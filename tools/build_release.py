@@ -22,14 +22,14 @@ SKIP_FILES = {".DS_Store", "Thumbs.db", "desktop.ini"}
 def build_knowledge():
     parts = ["# Career Copilot — knowledge file\n",
              "> Generated from `skill/career-copilot/` by `tools/build_release.py`. Do not edit by hand.\n",
-             "> Modules 00–09 are the method; read the one you need for each step. Templates follow at the end.\n"]
-    for folder in ("references", "templates"):
+             "> Modules 00–04 are the method; optional extras and the templates follow.\n"]
+    for folder in ("references", "extras", "templates"):
         for name in sorted(os.listdir(os.path.join(SKILL, folder))):
             if not name.endswith(".md"):
                 continue
             with open(os.path.join(SKILL, folder, name), encoding="utf-8") as f:
                 body = f.read().strip()
-            label = name if folder == "references" else f"template {name}"
+            label = {"references": name, "extras": f"extra {name}", "templates": f"template {name}"}[folder]
             parts.append(f"\n\n---\n\n<!-- FILE: {label} -->\n\n{body}\n")
     out = os.path.join(ROOT, "portable", "career-copilot-knowledge.md")
     with open(out, "w", encoding="utf-8", newline="\n") as f:

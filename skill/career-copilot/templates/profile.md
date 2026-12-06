@@ -1,45 +1,44 @@
-# Profile — [Full name]  (single source of truth)
+# Profile — [Full name]
 
-> Every claim in any application must come from this file. Unknown → `[TO VERIFY]`. Last updated: YYYY-MM-DD.
+> Kept up to date by Career Copilot from your CV and our chats; you never need to edit it. Every claim in any application must come from here. Unknown → `[TO VERIFY]`. Last updated: YYYY-MM-DD.
 
 ## Basics
-- Name:
-- Based in / until:
-- Email (for CVs):
-- LinkedIn URL:
+- Based in:
+- Email / LinkedIn (for CVs):
 - Languages (honest level):
-- Work permit / visa notes:
-- Availability (start date, hours, full-time/part-time, on-site/remote):
+- Work permit / visa:
+- Availability (start date, hours, on-site/remote):
+- Looking for (roles, industries):
+- Not interested in:
+- Tone level: 2 · Confident (1 Plain / 2 Confident / 3 Sales)
+- Words I don't want used:
 
-## Target
-- Target line(s) (< 15 words): 
-- Value proposition (3 lines):
-- Default tone level (1 Plain / 2 Confident / 3 Sales):
+## Skill index
+> Skill or keyword → experience cards that prove it. Updated with every new card.
+
+| Skill / keyword | Type | Proven by |
+|---|---|---|
+| | hard / soft | E1, E3 |
+
+## Experience cards
+> One card per job, project, association, degree or side project. Tags only when a fact on the card proves them.
+
+### E1 — [Title], [Organisation] ([Mon YYYY] – [Mon YYYY or present], finished/ongoing)
+- Did:
+- Results (number, or scale, stakeholders, quality, speed, decision):
+- Hard skills:
+- Soft skills:
+- Keywords:
+- Story (situation → what I did → result → lesson):
+- Never claim:
+- Source:
 
 ## Education
-- [Institution], [City] — [Degree], [YYYY–YYYY] (ongoing?)
-  - Honours, scholarships, thesis, relevant courses:
-  - Grade (include only if the user chooses):
+- [Degree], [Institution], [YYYY–YYYY] — grade (only if the user wants it used), thesis, relevant courses
 
-## Experience (title, organisation, city, dates, finished/ongoing)
-- **[Title]**, [Organisation] — [Mon YYYY – Mon YYYY]
-  - Context:
-  - What I owned:
-  - What I did:
-  - Results (numbers or scale/stakeholders/quality/efficiency/decision/complexity):
+## Never say
+> Things that are inaccurate or must not be claimed.
+-
 
-## Projects, associations, side projects
-- 
-
-## Skills (only provable ones)
-- 
-
-## Career map (from module 02)
-| Path | Fit 1–5 | Target line | Lead with | Gaps |
-|---|---|---|---|---|
-
-## Never say (inaccurate or sensitive)
-- 
-
-## Open questions to verify
-- 
+## Open questions
+-

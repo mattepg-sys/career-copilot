@@ -10,12 +10,11 @@ Works on the Free, Pro, Max and Ultra plans. On a Team or Enterprise plan, an ow
 2. **Turn on code execution.** In Claude, open **Settings → Capabilities** and switch on **Code execution and file creation** (in the newer layout it's called **Create and edit files**). The copilot needs it to edit your CV and count words.
 3. **Upload the skill.** Go to **Customize → Skills**, click **+**, then **+ Create skill**, then **Upload a skill**, and choose the ZIP from step 1.
 4. Check that **career-copilot** appears in your skills list with its switch **on**.
-5. Open a new chat and write: *"Set up my career profile."* Attach your CV (the .docx if you have it) and your LinkedIn profile (LinkedIn → your profile → **More** → **Save to PDF**).
-6. At the end of onboarding, download the files the copilot creates (`profile.md`, `story-bank.md`, `voice-and-style.md`, `tracker.md`).
+5. Open a new chat, attach your CV (the Word .docx if you have it) and write: *"Help me apply to this:"* followed by the job link or the pasted posting.
 
-**Keep your profile between chats:** create a **Project** (for example "My applications"), add your CV and the profile files to the project's files, and start every application chat inside that project.
-
-**Best experience — Claude desktop with a folder:** in the desktop app, connect a folder on your computer (for example `Career`). The copilot creates and updates `career-workspace/` there by itself, so nothing needs to be downloaded or re-uploaded.
+**How it remembers you between chats.** The copilot writes your profile (`profile.md`) itself, from your CV and what you tell it. You never fill it in. Where it's kept:
+- **Best: Claude desktop with a folder.** In the desktop app, connect a folder on your computer (for example `Career`). The copilot saves and updates `career-workspace/` there by itself. Nothing to do.
+- **claude.ai or the app without a folder:** create a **Project** (for example "My applications") and chat inside it. When the copilot gives you an updated `profile.md`, add it to the project's files with one click. Every new chat in the project will know you.
 
 **Updating to a new version:** download the new ZIP, open **Customize → Skills**, open career-copilot, click **…** next to its switch, **Delete**, then upload the new ZIP. Your profile files are not affected.
 
@@ -27,7 +26,7 @@ mkdir -p ~/.claude/skills
 cp -r career-copilot/skill/career-copilot ~/.claude/skills/
 pip install python-docx
 ```
-Then, in any folder where you want to keep your applications, run `claude` and write: *"Set up my career profile."*
+Then, in any folder where you want to keep your applications, run `claude` and write: *"Help me apply to this:"* followed by the posting. Your profile is saved in `career-workspace/` in that folder.
 
 ## Check it works
 Ask: *"Count the words in: hello world"*. It should run `count.py` and answer **2 words, 11 characters**.
